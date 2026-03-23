@@ -1,0 +1,13 @@
+{
+  "name": "claude-terminal",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/bot.mjs",
+    "start:once": "node scripts/bot.mjs --once"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.76.0",
+    "googleapis": "^144.0.0"
+  }
+}

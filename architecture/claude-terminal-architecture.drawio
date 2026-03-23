@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-03" agent="Claude" type="device">
+  <diagram id="architecture" name="Architecture Overview">
+    <mxGraphModel dx="2200" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2400" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== TITLE ===== -->
+        <mxCell id="title" value="Claude Terminal — Architecture" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="20" width="400" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ===== LAYER 1: SERVER (top) ===== -->
+        <!-- ============================================================ -->
+        <mxCell id="server_label" value="SERVER" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="server_line" value="" style="endArrow=none;html=1;strokeColor=#CCCCCC;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="110" as="sourcePoint" />
+            <mxPoint x="1450" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- VPS Box -->
+        <mxCell id="vps" value="Hetzner VPS (89.167.80.25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="130" width="260" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Folder Clusters -->
+        <mxCell id="cluster_title" value="Folder Clusters (dle oprávnění)" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#333;" vertex="1" parent="1">
+          <mxGeometry x="380" y="120" width="250" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cluster_admin" value="Admin — Full Workspace" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1976D2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="150" width="300" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cluster_ema" value="EMA Team — ema-platform, know-how-vault, ..." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#388E3C;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="195" width="300" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cluster_general" value="General — per-user assigned folders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="240" width="300" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Data Storage -->
+        <mxCell id="data" value="Data Storage" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;fontSize=12;fontStyle=1;size=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="140" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="data_sub" value="users, todos, history, calendar, backups" style="text;html=1;align=center;verticalAlign=top;fontSize=9;fontColor=#999;" vertex="1" parent="1">
+          <mxGeometry x="730" y="200" width="170" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Syncthing -->
+        <mxCell id="syncthing" value="Syncthing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="150" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="syncthing_sub" value="Server ↔ MacBook realtime sync" style="text;html=1;align=center;verticalAlign=top;fontSize=9;fontColor=#999;" vertex="1" parent="1">
+          <mxGeometry x="930" y="190" width="170" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Deploy -->
+        <mxCell id="deploy" value="Deploy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="150" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy_sub" value="rsync → npm install → pm2 restart" style="text;html=1;align=center;verticalAlign=top;fontSize=9;fontColor=#999;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="190" width="190" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ===== LAYER 2: USERS + PERMISSIONS (middle) ===== -->
+        <!-- ============================================================ -->
+        <mxCell id="users_label" value="USERS" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="50" y="310" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="users_line" value="" style="endArrow=none;html=1;strokeColor=#CCCCCC;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="340" as="sourcePoint" />
+            <mxPoint x="1450" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="user_admin" value="Admin" style="shape=person;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1976D2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="370" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="user_ema" value="EMA Team" style="shape=person;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#388E3C;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="370" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="user_general" value="General" style="shape=person;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="370" width="80" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Permission descriptions -->
+        <mxCell id="perm_admin" value="full access, bash, write all, user mgmt" style="text;html=1;align=center;verticalAlign=top;fontSize=9;fontColor=#666;" vertex="1" parent="1">
+          <mxGeometry x="50" y="455" width="180" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="perm_ema" value="10 folders, bash, write all" style="text;html=1;align=center;verticalAlign=top;fontSize=9;fontColor=#666;" vertex="1" parent="1">
+          <mxGeometry x="210" y="455" width="160" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="perm_general" value="assigned folders, no bash, .md only" style="text;html=1;align=center;verticalAlign=top;fontSize=9;fontColor=#666;" vertex="1" parent="1">
+          <mxGeometry x="350" y="455" width="180" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Users → Clusters -->
+        <mxCell id="ua" style="rounded=1;strokeColor=#1976D2;strokeWidth=2;" edge="1" parent="1" source="user_admin" target="cluster_admin"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ue" style="rounded=1;strokeColor=#388E3C;strokeWidth=2;" edge="1" parent="1" source="user_ema" target="cluster_ema"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ug" style="rounded=1;strokeColor=#F9A825;strokeWidth=2;" edge="1" parent="1" source="user_general" target="cluster_general"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- AI inherits box -->
+        <mxCell id="ai_inherit" value="AI dědí oprávnění uživatele" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#5C6BC0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="390" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_arr1" style="rounded=1;strokeColor=#5C6BC0;strokeWidth=2;dashed=1;endArrow=block;" edge="1" parent="1" source="user_admin" target="ai_inherit"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ai_arr2" style="rounded=1;strokeColor=#5C6BC0;strokeWidth=2;dashed=1;endArrow=block;" edge="1" parent="1" source="user_ema" target="ai_inherit"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ai_arr3" style="rounded=1;strokeColor=#5C6BC0;strokeWidth=2;dashed=1;endArrow=block;" edge="1" parent="1" source="user_general" target="ai_inherit"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ===== LAYER 3: UI / AI (bottom) ===== -->
+        <!-- ============================================================ -->
+        <mxCell id="ui_label" value="UI &amp; AI" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="50" y="500" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_line" value="" style="endArrow=none;html=1;strokeColor=#CCCCCC;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="530" as="sourcePoint" />
+            <mxPoint x="1450" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ===== TELEGRAM BOT (left branch) ===== -->
+        <mxCell id="tg_box" value="Telegram Bot" style="swimlane;startSize=30;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=14;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="560" width="450" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_desc" value="Always on — krátké iterace, organizace, komunikace" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#666;" vertex="1" parent="tg_box">
+          <mxGeometry x="10" y="35" width="430" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tg_chat" value="Chat s AI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=12;fontStyle=1;" vertex="1" parent="tg_box">
+          <mxGeometry x="20" y="70" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_chat_d" value="Dotazy, hledání v souborech, quick edits" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=#666;" vertex="1" parent="tg_box">
+          <mxGeometry x="20" y="105" width="250" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tg_todo" value="Todo / Úkoly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=12;fontStyle=1;" vertex="1" parent="tg_box">
+          <mxGeometry x="20" y="130" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_cal" value="Kalendář" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=12;fontStyle=1;" vertex="1" parent="tg_box">
+          <mxGeometry x="160" y="130" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_trans" value="Přepisy schůzek" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=12;fontStyle=1;" vertex="1" parent="tg_box">
+          <mxGeometry x="300" y="130" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_research" value="Web Research" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=12;fontStyle=1;" vertex="1" parent="tg_box">
+          <mxGeometry x="20" y="180" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_remind" value="Morning Reminders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=12;fontStyle=1;" vertex="1" parent="tg_box">
+          <mxGeometry x="160" y="180" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tg_files" value="File read / write" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=12;fontStyle=1;" vertex="1" parent="tg_box">
+          <mxGeometry x="300" y="180" width="130" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tg_trigger" value="Vstup: Telegram zpráva" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#7B1FA2;fontStyle=1;" vertex="1" parent="tg_box">
+          <mxGeometry x="20" y="235" width="200" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== REMOTE CONTROL (right branch) ===== -->
+        <mxCell id="rc_box" value="Remote Control (RC)" style="swimlane;startSize=30;fillColor=#C5CAE9;strokeColor=#283593;fontSize=14;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="560" width="450" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="rc_desc" value="Heavy práce — programování, refactoring, deep iterace" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#666;" vertex="1" parent="rc_box">
+          <mxGeometry x="10" y="35" width="430" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc_cli" value="Claude Code CLI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;fontStyle=1;" vertex="1" parent="rc_box">
+          <mxGeometry x="20" y="70" width="170" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="rc_cli_d" value="Full agentic session s tool access" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=#666;" vertex="1" parent="rc_box">
+          <mxGeometry x="20" y="105" width="250" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc_code" value="Programování" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;fontStyle=1;" vertex="1" parent="rc_box">
+          <mxGeometry x="20" y="130" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="rc_refactor" value="Refactoring" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;fontStyle=1;" vertex="1" parent="rc_box">
+          <mxGeometry x="160" y="130" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="rc_debug" value="Debugging" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;fontStyle=1;" vertex="1" parent="rc_box">
+          <mxGeometry x="300" y="130" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="rc_bash" value="Bash / Shell" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;fontStyle=1;" vertex="1" parent="rc_box">
+          <mxGeometry x="20" y="180" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="rc_deep" value="Deep Analysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;fontStyle=1;" vertex="1" parent="rc_box">
+          <mxGeometry x="160" y="180" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="rc_arch" value="Architecture" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;fontStyle=1;" vertex="1" parent="rc_box">
+          <mxGeometry x="300" y="180" width="120" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc_trigger" value="Vstup: Frontend RC button NEBO Telegram /rc" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#283593;fontStyle=1;" vertex="1" parent="rc_box">
+          <mxGeometry x="20" y="235" width="350" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== FRONTEND ===== -->
+        <mxCell id="frontend" value="Frontend (ema-platform)" style="swimlane;startSize=30;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=14;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="560" width="350" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_desc" value="Web UI — data ze serveru se zrcadlí" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#666;" vertex="1" parent="frontend">
+          <mxGeometry x="10" y="35" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_mirror" value="Data mirror ze serveru" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontStyle=1;" vertex="1" parent="frontend">
+          <mxGeometry x="20" y="70" width="300" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_rc_btn" value="RC Button → spustí Remote Control" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;fontStyle=1;" vertex="1" parent="frontend">
+          <mxGeometry x="20" y="120" width="300" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_ui" value="Uživatelské rozhraní" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontStyle=1;" vertex="1" parent="frontend">
+          <mxGeometry x="20" y="170" width="300" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend RC button → RC box -->
+        <mxCell id="fe_to_rc" style="rounded=1;strokeColor=#283593;strokeWidth=2;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="fe_rc_btn" target="rc_cli">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- AI inherit → branches -->
+        <mxCell id="inh_tg" style="rounded=1;strokeColor=#5C6BC0;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="ai_inherit" target="tg_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_rc" style="rounded=1;strokeColor=#5C6BC0;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="ai_inherit" target="rc_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ===== EXTERNAL APIS (far right) ===== -->
+        <!-- ============================================================ -->
+        <mxCell id="ext_label" value="EXTERNAL APIS" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="310" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api_anthropic" value="Anthropic (Claude)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1976D2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="350" width="150" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="api_gemini" value="Google Gemini" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#388E3C;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="395" width="150" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="api_gcal" value="Google Calendar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="440" width="150" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="api_telegram" value="Telegram API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B1FA2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="350" width="150" height="35" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
