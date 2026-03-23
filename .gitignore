@@ -1,0 +1,5 @@
+node_modules/
+.env
+local_data/
+*.tgz
+*.log
